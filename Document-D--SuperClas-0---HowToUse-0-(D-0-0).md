@@ -1,6 +1,7 @@
 ### HowToUse
     将工程T4_SuperClass中的T4_SuperClass拷贝至自建工程，
     并在[工程名]-prefix.pch引入头文件 #import "T4_SuperClass.h" 
+    (ps. 文档描述中以大写字母开关为类对象，小写字母开头为实例对象)
 ### Class Name:
     T4_Object
 ### Description:
