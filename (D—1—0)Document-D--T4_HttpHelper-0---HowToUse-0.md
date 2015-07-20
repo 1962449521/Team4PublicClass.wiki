@@ -10,7 +10,7 @@
     网络变动结果以userinfo读取，
      e.g. userInfo:@{@"isConnectionOK":@NO, @"isWiFiOK":@NO}
     *只提供了同步访问方法，如需异步，请使用GCD(dispatch_asyn)方法实现。
-### Usage:
+### Usage(同步):
     e.g.
      NSString *urlPath = @"https://api.app.net/stream/0/posts/stream/global";
     [T4HttpHelper connectAPIPath:urlPath submitParam:nil httpMethod:Get successBlock:^(NSDictionary *responseDic)     
@@ -19,6 +19,26 @@
     } errorBlock:^(NSError *error) {
         NSLog(@"%@",error.description);
     }];
+### Usage(异步，ps. SVProgressHUD为三方库):
+    e.g.
+     NSString *urlPath = @"https://api.app.net/stream/0/posts/stream/global";
+    [SVProgressHUD show];
+    dispatch_async(dispatch_get_global_queue(0, 0), ^{
+        [T4HttpHelper connectAPIPath:urlPath submitParam:nil httpMethod:Get successBlock:^(NSDictionary *responseDic) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                NSLog(@"%@",responseDic);
+                [SVProgressHUD dismiss];
+            });
+        } errorBlock:^(NSError *error) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                NSLog(@"%@",error.description);
+                [SVProgressHUD dismiss];
+
+            });
+        }];
+    });
+
+
 
 ### params comments
  *  simple way to connect HTTP API
